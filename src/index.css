@@ -11,3 +11,15 @@ code {
   font-family: source-code-pro, Menlo, Monaco, Consolas, "Courier New",
     monospace;
 }
+
+.containerLoading {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+.containerSpinner {
+  flex-direction: column;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}

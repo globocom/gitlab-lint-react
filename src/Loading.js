@@ -2,7 +2,7 @@
 // Licensed under the BSD 3-Clause License
 
 import React from "react";
-
+import "./index.css";
 import {
   CircularProgress,
   List,
@@ -11,12 +11,16 @@ import {
 } from "@material-ui/core";
 
 const Loading = () => (
-  <List>
-    <ListItem>
-      <CircularProgress disableShrink />
-      <ListItemText inset primary="Loading..." />
-    </ListItem>
-  </List>
+  <div className="containerLoading">
+    <List>
+      <ListItem>
+        <div className="containerSpinner">
+          <CircularProgress disableShrink />
+          <ListItemText primary="Loading..." />
+        </div>
+      </ListItem>
+    </List>
+  </div>
 );
 
 export default Loading;
