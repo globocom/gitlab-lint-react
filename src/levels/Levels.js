@@ -1,8 +1,9 @@
 // Copyright (c) 2021, Marcelo Jorge Vieira
 // Licensed under the BSD 3-Clause License
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
+import useFetch from "../hooks/useFetch";
 import {
   Card,
   CardContent,
@@ -12,7 +13,6 @@ import {
 } from "@material-ui/core";
 
 import Loading from "../Loading";
-import GitlabLintHttpClient from "../GitlabLintHttpClient";
 import levelsStyle from "../theme";
 
 const useStyles = makeStyles((theme) => ({
@@ -31,20 +31,12 @@ const useStyles = makeStyles((theme) => ({
 const Levels = () => {
   const classes = useStyles();
 
-  const [rows, setData] = useState({});
-  const fetchData = () => {
-    GitlabLintHttpClient("GET_ALL", { entity: "levels" })
-      .then((data) => {
-        setData(data.data);
-      })
-      .catch((err) => console.error(err));
-  };
+  const { data: rows, loading } = useFetch({
+    method: "GET_ALL",
+    entity: "levels",
+  });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  if (Object.keys(rows).length === 0 && rows.constructor === Object) {
+  if (loading) {
     return <Loading />;
   }
 
