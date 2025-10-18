@@ -1,7 +1,7 @@
 // Copyright (c) 2021, Marcelo Jorge Vieira
 // Licensed under the BSD 3-Clause License
 
-import React, { useState, useEffect } from "react";
+import React from "react";
 import { Link } from "react-router-dom";
 import { makeStyles } from "@material-ui/core/styles";
 import {
@@ -15,9 +15,9 @@ import {
   Typography,
 } from "@material-ui/core";
 
-import GitlabLintHttpClient from "../GitlabLintHttpClient";
 import Loading from "../Loading";
 import levelsStyles from "../theme";
+import useFetch from "../hooks/useFetch";
 
 const useStyles = makeStyles((theme) => ({
   root: {
@@ -31,20 +31,12 @@ const useStyles = makeStyles((theme) => ({
 
 const Rules = () => {
   const classes = useStyles();
-  const [rows, setData] = useState({});
-  const fetchData = () => {
-    GitlabLintHttpClient("GET_ALL", { entity: "rules" })
-      .then((data) => {
-        setData(data.data);
-      })
-      .catch((err) => console.error(err));
-  };
+  const { data: rows, loading } = useFetch({
+    method: "GET_ALL",
+    entity: "rules",
+  });
 
-  useEffect(() => {
-    fetchData();
-  }, []);
-
-  if (Object.keys(rows).length === 0 && rows.constructor === Object) {
+  if (loading) {
     return <Loading />;
   }
 

@@ -1,10 +1,9 @@
 // Copyright (c) 2021, Marcelo Jorge Vieira
 // Licensed under the BSD 3-Clause License
 
-import React, { useState, useEffect, useCallback } from "react";
+import React from "react";
 import { makeStyles } from "@material-ui/core/styles";
 import { Link as RouterLink, useParams } from "react-router-dom";
-
 import {
   Box,
   Breadcrumbs,
@@ -16,9 +15,9 @@ import {
   Typography,
 } from "@material-ui/core";
 
-import GitlabLintHttpClient from "../GitlabLintHttpClient";
 import Loading from "../Loading";
 import RuleTitle from "./RuleTitle";
+import useFetch from "../hooks/useFetch";
 
 const useStyles = makeStyles((theme) => ({
   ruleDescription: {
@@ -62,19 +61,17 @@ const RuleProjects = ({ projects }) => {
 
 const Rule = () => {
   const classes = useStyles();
-  const [rows, setData] = useState({});
   const { id } = useParams();
-  const fetchData = useCallback(() => {
-    GitlabLintHttpClient("GET_ONE", { entity: "rules", id: id })
-      .then((data) => {
-        setData(data.data);
-      })
-      .catch((err) => console.error(err));
-  }, [id]);
 
-  useEffect(() => {
-    fetchData();
-  }, [fetchData]);
+  const { data: rows, loading } = useFetch({
+    method: "GET_ONE",
+    entity: "rules",
+    id,
+  });
+
+  if (loading) {
+    return <Loading />;
+  }
 
   if (Object.keys(rows).length === 0 && rows.constructor === Object) {
     return <Loading />;
