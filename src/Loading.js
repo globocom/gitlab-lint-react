@@ -11,12 +11,18 @@ import {
 } from "@material-ui/core";
 
 const Loading = () => (
-  <List>
-    <ListItem>
-      <CircularProgress disableShrink />
-      <ListItemText inset primary="Loading..." />
-    </ListItem>
-  </List>
+  <div role="status" aria-live="polite">
+    <List>
+      <ListItem>
+        <CircularProgress 
+          disableShrink 
+          aria-label="Loading content"
+        />
+        <ListItemText inset primary="Loading..." />
+      </ListItem>
+    </List>
+  </div>
 );
 
 export default Loading;
+

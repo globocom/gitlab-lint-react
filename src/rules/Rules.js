@@ -54,12 +54,19 @@ const Rules = () => {
         Rules
       </Typography>
 
-      <Grid container spacing={4}>
+      <Grid container spacing={4} aria-label="Rules list">
         {rows.map((row) => {
           return (
             <Grid item key={row.ruleId} xs={12} sm={6} md={4}>
-              <Card className={classes.root}>
-                <CardActionArea component={Link} to={`rules/${row.ruleId}`}>
+              <Card 
+                className={classes.root}
+                aria-label={`Rule: ${row.name}, Level: ${row.level}`}
+              >
+                <CardActionArea 
+                  component={Link} 
+                  to={`rules/${row.ruleId}`}
+                  aria-label={`View details for ${row.name} rule`}
+                >
                   <CardHeader
                     className={classes[row.level]}
                     classes={{ title: classes["title"] }}
@@ -86,6 +93,7 @@ const Rules = () => {
                     size="small"
                     color="secondary"
                     to={`/rules/${row.ruleId}`}
+                    aria-label={`Show projects affected by ${row.name} rule`}
                   >
                     Show projects
                   </Button>
@@ -100,3 +108,4 @@ const Rules = () => {
 };
 
 export default Rules;
+

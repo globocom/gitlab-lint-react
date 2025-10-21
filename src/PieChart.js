@@ -11,6 +11,14 @@ import ChartTooltip from "./ChartTooltip";
 const WalletPieChart = ({ data, outerRadius }) => {
   const theme = useTheme();
   const RADIAN = Math.PI / 180;
+  
+  const generateChartDescription = () => {
+    return data.map(item => `${item.name}: ${item.value}`).join(', ');
+  };
+  
+  const chartId = `chart-${Math.random().toString(36).substr(2, 9)}`;
+  const tableId = `table-${chartId}`;
+  
   const renderCustomizedLabel = ({
     cx,
     cy,
@@ -38,27 +46,63 @@ const WalletPieChart = ({ data, outerRadius }) => {
   };
 
   return (
-    <ResponsiveContainer>
-      <PieChart>
-        <Pie
-          data={data}
-          cx="50%"
-          cy="50%"
-          outerRadius={outerRadius}
-          dataKey="value"
-          label={renderCustomizedLabel}
-        >
-          {data.map((entry, index) => (
-            <Cell
-              key={`cell-${index}`}
-              fill={chartColors[index % chartColors.length]}
-            />
+    <div>
+      <ResponsiveContainer
+        role="img"
+        aria-label={`Pie chart showing: ${generateChartDescription()}`}
+        aria-describedby={tableId}
+      >
+        <PieChart>
+          <Pie
+            data={data}
+            cx="50%"
+            cy="50%"
+            outerRadius={outerRadius}
+            dataKey="value"
+            label={renderCustomizedLabel}
+          >
+            {data.map((entry, index) => (
+              <Cell
+                key={`cell-${index}`}
+                fill={chartColors[index % chartColors.length]}
+              />
+            ))}
+          </Pie>
+          <Tooltip content={<ChartTooltip />} />
+        </PieChart>
+      </ResponsiveContainer>
+      
+      {/* Data table for screen readers */}
+      <table 
+        id={tableId}
+        style={{
+          position: 'absolute',
+          left: '-10000px',
+          width: '1px',
+          height: '1px',
+          overflow: 'hidden'
+        }}
+        aria-label="Chart data table"
+      >
+        <caption>Detailed chart data</caption>
+        <thead>
+          <tr>
+            <th>Category</th>
+            <th>Value</th>
+          </tr>
+        </thead>
+        <tbody>
+          {data.map((item, index) => (
+            <tr key={index}>
+              <td>{item.name}</td>
+              <td>{item.value}</td>
+            </tr>
           ))}
-        </Pie>
-        <Tooltip content={<ChartTooltip />} />
-      </PieChart>
-    </ResponsiveContainer>
+        </tbody>
+      </table>
+    </div>
   );
 };
 
 export default WalletPieChart;
+

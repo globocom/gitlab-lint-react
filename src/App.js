@@ -191,6 +191,11 @@ const App = () => {
                   className={classes.IconButton}
                   onClick={() => dispatch({ type: "toggle" })}
                   color="inherit"
+                  aria-label={
+                    theme.palette.type === "dark"
+                      ? "Switch to light mode"
+                      : "Switch to dark mode"
+                  }
                 >
                   {theme.palette.type === "dark" ? (
                     <Brightness4 />
@@ -198,17 +203,20 @@ const App = () => {
                     <Brightness7 />
                   )}
                 </IconButton>
+                
                 <Typography
-                  component="a"
+                  component={Link}
+                  to="/"
                   color="inherit"
                   variant="h6"
                   className={classes.title}
-                  href="/"
                 >
                   gitlab-lint
                 </Typography>
 
-                <div
+                <nav
+                  role="navigation"
+                  aria-label="Main navigation"
                   className={
                     isMobile ? classes.navLinksMobile : classes.navLinks
                   }
@@ -226,18 +234,21 @@ const App = () => {
                   <Button component={Link} color="inherit" to="/about">
                     About
                   </Button>
-                </div>
+                </nav>
 
                 <button
                   className={classes.mobileMenuIcon}
                   onClick={handleToggleMenu}
+                  aria-label="Toggle navigation menu"
+                  aria-expanded={isMobile}
                 >
                   {isMobile ? <Close /> : <Menu />}
                 </button>
               </Toolbar>
             </Container>
           </AppBar>
-          <main className={classes.main}>
+          
+          <main id="main-content" className={classes.main}>
             <Container maxWidth="lg">
               <Switch>
                 <Route exact path="/rules/:id">
@@ -272,3 +283,4 @@ const App = () => {
 };
 
 export default App;
+

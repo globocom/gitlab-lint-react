@@ -15,9 +15,36 @@
       href="https://fonts.googleapis.com/css?family=Roboto:300,400,500,700&display=swap"
     />
     <title>gitlab-lint | An open source gitlab linting utility</title>
+    
+    <style>
+      /* Skip link for keyboard navigation */
+      .skip-link {
+        position: absolute;
+        top: -40px;
+        left: 0;
+        background: #0669de;
+        color: white;
+        padding: 8px;
+        text-decoration: none;
+        z-index: 100;
+        font-family: 'Roboto', sans-serif;
+      }
+      .skip-link:focus {
+        top: 0;
+      }
+    </style>
   </head>
   <body>
-    <noscript>You need to enable JavaScript to run this app.</noscript>
+    <a href="#main-content" class="skip-link">Skip to main content</a>
+    
+    <noscript>
+      <div style="padding: 20px; background: #fff3cd; border: 1px solid #ffc107; margin: 20px;">
+        <strong>JavaScript Required:</strong> This application requires JavaScript to be enabled. 
+        Please enable JavaScript in your browser settings to use gitlab-lint.
+      </div>
+    </noscript>
+    
     <div id="root"></div>
   </body>
 </html>
+

@@ -38,48 +38,63 @@ const Stats = ({ rows }) => {
   });
 
   return (
-    <React.Fragment>
-      <h1>Stats</h1>
-      <Grid container spacing={4}>
+    <section aria-labelledby="stats-heading">
+      <Typography variant="h4" component="h1" id="stats-heading" gutterBottom>
+        Stats
+      </Typography>
+      
+      <Grid container spacing={4} aria-label="Statistics charts">
         <Grid item xs={12} sm={6} md={4}>
-          <Card className={classes.root}>
+          <Card 
+            className={classes.root}
+            aria-label="Levels distribution chart"
+          >
             <CardContent>
               <Typography
                 className={classes.title}
                 color="textSecondary"
                 gutterBottom
+                component="h2"
               >
                 Levels
               </Typography>
-              <Typography variant="h5" component="h2">
-                <div className={classes.pieChart}>
-                  <PieChart data={levels} outerRadius={50} />
-                </div>
-              </Typography>
+              <figure className={classes.pieChart}>
+                <PieChart data={levels} outerRadius={50} />
+                <figcaption style={{ position: 'absolute', left: '-10000px' }}>
+                  Distribution of lint levels across projects
+                </figcaption>
+              </figure>
             </CardContent>
           </Card>
         </Grid>
+        
         <Grid item xs={12} sm={6} md={4}>
-          <Card className={classes.root}>
+          <Card 
+            className={classes.root}
+            aria-label="Projects distribution chart"
+          >
             <CardContent>
               <Typography
                 className={classes.title}
                 color="textSecondary"
                 gutterBottom
+                component="h2"
               >
                 Projects
               </Typography>
-              <Typography variant="h5" component="h2">
-                <div className={classes.pieChart}>
-                  <PieChart data={projects} outerRadius={50} />
-                </div>
-              </Typography>
+              <figure className={classes.pieChart}>
+                <PieChart data={projects} outerRadius={50} />
+                <figcaption style={{ position: 'absolute', left: '-10000px' }}>
+                  Distribution of projects with and without triggered rules
+                </figcaption>
+              </figure>
             </CardContent>
           </Card>
         </Grid>
       </Grid>
-    </React.Fragment>
+    </section>
   );
 };
 
 export default Stats;
+

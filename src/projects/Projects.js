@@ -100,15 +100,25 @@ const Projects = () => {
         <Typography variant="h4" paragraph>
           Projects
         </Typography>
-        <form noValidate autoComplete="off">
+        
+        <form 
+          noValidate 
+          autoComplete="off" 
+          role="search"
+          aria-label="Search projects"
+        >
           <Input
             placeholder="Find a project..."
             value={searchInput}
             onChange={(e) => handleChangeSearch(e.target.value)}
+            inputProps={{
+              'aria-label': 'Search for projects by name',
+            }}
           />
         </form>
       </div>
-      <List>
+      
+      <List aria-label="Projects list">
         {rows.map((row) => {
           return (
             <ListItem
@@ -116,9 +126,11 @@ const Projects = () => {
               component={Link}
               to={`/projects/${row.id}`}
               key={row.id}
+              aria-label={`View details for project ${row.path_with_namespace}`}
             >
               <ListItemText primary={row.path_with_namespace} />
-              <div className={classes.levels}>
+              
+              <div className={classes.levels} aria-label="Project lint levels">
                 {Object.keys(row.rules).map((key, index) => {
                   return (
                     <Tooltip key={key} title={key} placement="top-start">
@@ -126,6 +138,7 @@ const Projects = () => {
                         className={`${classes.level} ${classes[key]}`}
                         label={row.rules[key]}
                         size="small"
+                        aria-label={`${key} level: ${row.rules[key]} issues`}
                       />
                     </Tooltip>
                   );
@@ -135,6 +148,7 @@ const Projects = () => {
           );
         })}
       </List>
+      
       <div className={classes.pagination}>
         <Pagination
           boundaryCount={2}
@@ -143,6 +157,7 @@ const Projects = () => {
           onChange={handleChange}
           page={page}
           siblingCount={2}
+          aria-label="Projects pagination"
         />
       </div>
     </React.Fragment>
@@ -150,3 +165,4 @@ const Projects = () => {
 };
 
 export default Projects;
+
