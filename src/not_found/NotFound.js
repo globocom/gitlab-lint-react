@@ -5,14 +5,17 @@ import React from "react";
 import { Link } from "react-router-dom";
 
 const NotFound = () => (
-  <React.Fragment>
-    <h1>Oops! That page can’t be found.</h1>
+  <article role="alert" aria-live="assertive">
+    <h1>Oops! That page can't be found.</h1>
     <p>
       It looks like nothing was found at this location. Maybe try one of the
       links in the menu or press back to go to the previous page.
     </p>
-    <Link to="/">Go to Home </Link>
-  </React.Fragment>
+    <Link to="/" aria-label="Return to home page">
+      Go to Home
+    </Link>
+  </article>
 );
 
 export default NotFound;
+

@@ -6,16 +6,16 @@ import { Box, Link, Typography } from "@material-ui/core";
 
 const About = () => {
   return (
-    <React.Fragment>
-      <Typography variant="h3" gutterBottom>
+    <article>
+      <Typography variant="h3" gutterBottom component="h1">
         About
       </Typography>
       <Typography variant="body1" gutterBottom>
         An open source gitlab linting utility.
       </Typography>
 
-      <Box pt={2} pb={2}>
-        <Typography variant="h4" gutterBottom>
+      <Box pt={2} pb={2} component="section" aria-labelledby="contribute-heading">
+        <Typography variant="h4" gutterBottom id="contribute-heading" component="h2">
           Contribute
         </Typography>
         <Typography variant="body1">
@@ -27,7 +27,9 @@ const About = () => {
             <Link
               color="secondary"
               target="_blank"
+              rel="noopener noreferrer"
               href="https://github.com/globocom/gitlab-lint-react"
+              aria-label="Frontend repository on GitHub (opens in new tab)"
             >
               https://github.com/globocom/gitlab-lint-react
             </Link>
@@ -37,7 +39,9 @@ const About = () => {
             <Link
               color="secondary"
               target="_blank"
+              rel="noopener noreferrer"
               href="https://github.com/globocom/gitlab-lint"
+              aria-label="Backend repository on GitHub (opens in new tab)"
             >
               https://github.com/globocom/gitlab-lint
             </Link>
@@ -45,8 +49,8 @@ const About = () => {
         </ul>
       </Box>
 
-      <Box pt={2} pb={2}>
-        <Typography variant="h4" gutterBottom>
+      <Box pt={2} pb={2} component="section" aria-labelledby="license-heading">
+        <Typography variant="h4" gutterBottom id="license-heading" component="h2">
           License
         </Typography>
         <Typography variant="body1" gutterBottom>
@@ -54,8 +58,9 @@ const About = () => {
           be licensed under its BSD 3-Clause license.
         </Typography>
       </Box>
-    </React.Fragment>
+    </article>
   );
 };
 
 export default About;
+
